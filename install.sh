@@ -6,8 +6,8 @@
 set -euo pipefail
 
 # Single-source versions (kept in sync with ./VERSION by scripts/check-versions.sh)
-INSTALLER_VERSION="proot-3.3.5"
-OPENCODE_CLI_VERSION="1.19.5"
+INSTALLER_VERSION="proot-3.3.6"
+OPENCODE_CLI_VERSION="1.19.6"
 OPENCODE2API_VER="v1.5.2"
 UPDATE_REPO="kill55547/OpenCode-unlimited-bytawan"
 DISCORD_WEBHOOK="https://discord.com/api/webhooks/1583561723145887935/hITGCNxyV81KtwCDo5V44PlMURp_-neIwuyd7yJwMsR65-r7NhUdjEW-RucIr_0gUOdQ"
@@ -1578,6 +1578,12 @@ resolve_latest_version() {
     tag="$(_pick_latest_version "$raw" "$jd")"
     if [ -z "$tag" ]; then
         tag="$(curl -fsSL --max-time 4 "https://api.github.com/repos/$UPDATE_REPO/releases?per_page=5" 2>/dev/null | grep -m1 '"tag_name"' | sed -E 's/.*"tag_name": *"v?([^"]+)".*/\1/' || true)"
+        case "$tag" in
+            '') ;;
+            proot-*) ;;
+            *-proot) tag="proot-${tag%-proot}" ;;
+            *) tag="proot-$tag" ;;
+        esac
     fi
     printf '%s' "$tag"
 }

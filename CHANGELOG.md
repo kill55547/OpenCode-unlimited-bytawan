@@ -5,6 +5,22 @@ All notable changes to `tawan-unlimited` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.3.6-proot] - 2026-12-25
+
+### Added
+
+- **Runtime test suite restored** under `tests/`: launcher smoke (JSONC config validate, backup/create/list/restore/prune, sqlite `db info`/`vacuum`/`prune`), update resolver matrix with stubbed curl, and transactional `update` apply (sha256 verification, backup contents, checksum-mismatch abort).
+- **CI workflow** `.github/workflows/tests.yml` runs `scripts/preflight.sh` plus the runtime tests on push and pull request.
+
+### Changed
+
+- **OpenCode CLI `1.19.5` → `1.19.6`** (oversized image history replacement, request-too-large compaction/retry fixes).
+- **`scripts/preflight.sh`** now verifies `install.sh.sha256` and runs `tests/run.sh` in addition to syntax/JSONC/version checks.
+
+### Fixed
+
+- **GitHub Releases API fallback version format**: the resolver normalized `vX.Y.Z-proot` to `X.Y.Z-proot`, which made `do_update_apply` build a malformed `vX.Y.Z-proot-proot` tag. It now normalizes to `proot-X.Y.Z` like the VERSION mirrors.
+
 ## [3.3.5-proot] - 2026-12-22
 
 ### Added

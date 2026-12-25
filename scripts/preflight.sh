@@ -13,8 +13,11 @@ step bash -n install.sh uninstall.sh diagnose.sh
 step bash -n core/provision-ubuntu.sh
 step bash -n scripts/check-versions.sh scripts/preflight.sh scripts/release.sh
 step bash -n device-fixes/unbound-variable.sh device-fixes/EXAMPLE.sh
+step bash -n tests/lib.sh tests/run.sh tests/launcher-smoke-test.sh tests/update-resolver-test.sh tests/update-apply-test.sh
 step python3 scripts/check-jsonc.py opencode.example.jsonc config.example.json
 step bash scripts/check-versions.sh
+step sha256sum -c install.sh.sha256
+step bash tests/run.sh
 
 if command -v shellcheck >/dev/null 2>&1; then
     step shellcheck -S error install.sh uninstall.sh diagnose.sh core/provision-ubuntu.sh

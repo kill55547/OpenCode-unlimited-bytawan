@@ -12,7 +12,7 @@
   <img alt="arch" src="https://img.shields.io/badge/arch-aarch64-0d1117">
   <img alt="runtime" src="https://img.shields.io/badge/runtime-proot%20%7C%20Ubuntu%2024.04-0d1117">
   <img alt="bash" src="https://img.shields.io/badge/shell-bash-0d1117">
-  <img alt="version" src="https://img.shields.io/badge/version-3.3.5--proot-ff2d55">
+  <img alt="version" src="https://img.shields.io/badge/version-3.3.6--proot-ff2d55">
 </p>
 
 ---
@@ -21,7 +21,7 @@
 
 `tawan opencode unlimited` คือชุดติดตั้ง OpenCode CLI บน Android ผ่าน Termux โดยใช้ `proot-distro` รัน Ubuntu 24.04 (glibc จริง) แทนการใช้ glibc-runner เดิมที่พังง่ายหลังอัปเดต ROM/kernel
 
-- ตัว CLI `opencode-bin` v1.19.5 รันใน Ubuntu 24.04 rootfs
+- ตัว CLI `opencode-bin` v1.19.6 รันใน Ubuntu 24.04 rootfs
 - พร็อกซี่ฟรีรันบน Termux โดยตรงที่ `127.0.0.1:8080` ไม่ต้องใช้ API key
 - โหมดผสมผสานรัน OpenRouter bridge เพิ่มที่ `127.0.0.1:8085`
 - ตัวติดตั้งอัปเดตตัวเองผ่าน `main` + tag ที่ตรวจ sha256 ได้
@@ -47,7 +47,7 @@ curl -sSL https://raw.githubusercontent.com/kill55547/OpenCode-unlimited-bytawan
 
 1. ตรวจว่าเป็น native Termux บน aarch64 แล้วติดตั้ง `proot-distro`, `curl`, `jq`, `python`
 2. เตรียม Ubuntu 24.04 (`ubuntu:24.04`) ด้วย `core/provision-ubuntu.sh` และตรวจว่า guest loader เป็น GNU libc
-3. ดาวน์โหลด `opencode-bin` v1.19.5 ไปที่ `~/.local/bin` ตรวจ SHA-512 จาก npm registry แล้วทดสอบรันในคอนเทนเนอร์
+3. ดาวน์โหลด `opencode-bin` v1.19.6 ไปที่ `~/.local/bin` ตรวจ SHA-512 จาก npm registry แล้วทดสอบรันในคอนเทนเนอร์
 4. ตั้งค่า proxy engine `opencode2api` v1.5.2 (ตรวจ SHA-256) และ OpenRouter bridge
 5. เขียน `~/.config/opencode/opencode.jsonc` ลบ plugin `context-guard` เก่า และรวม provider ของเรา (สำรอง config เดิมก่อน)
 6. แพตช์ GLM 5.3 reasoning พร้อม backup และย้อนกลับอัตโนมัติถ้าล้มเหลว
@@ -152,7 +152,7 @@ Termux (native, bionic)
         │
         ▼
 Ubuntu 24.04 rootfs (proot, glibc จริง)
-└── รัน $HOME/.local/bin/opencode-bin v1.19.5 ด้วย ld-linux + Ubuntu libs
+└── รัน $HOME/.local/bin/opencode-bin v1.19.6 ด้วย ld-linux + Ubuntu libs
 ```
 
 พร็อกซี่ทั้งสอง bind บน `127.0.0.1` ฝั่ง Termux และ `proot` ไม่แยก network namespace ทำให้ CLI ใน Ubuntu เข้าถึง `127.0.0.1:8080` และ `127.0.0.1:8085` ได้เหมือนโปรเซสปกติ
@@ -195,6 +195,15 @@ opencode.example.jsonc             ตัวอย่าง config ของ ope
 plugins/opencode-context-guard.js  ปลั๊กอิน context guard (อ้างอิงเท่านั้น ปิดไว้)
 device-fixes/                      สคริปต์แก้ปัญหาเฉพาะเครื่อง
 scripts/                           ตัวช่วย build/ตรวจเวอร์ชัน/ปล่อย release
+tests/                             ชุดทดสอบ runtime (launcher, backup/db, update resolver/apply)
+.github/workflows/tests.yml        CI รัน preflight + runtime tests
+```
+
+## ทดสอบ (สำหรับนักพัฒนา)
+
+```bash
+bash scripts/preflight.sh   # syntax + JSONC + versions + sha256 + runtime tests
+bash tests/run.sh           # runtime tests อย่างเดียว
 ```
 
 ## แก้ปัญหาเบื้องต้น
